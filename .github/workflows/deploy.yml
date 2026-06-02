@@ -1,0 +1,81 @@
+name: Deploy Company Site
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Validate HTML
+        run: |
+          pip install html5validator
+          html5validator --root . --also-check-css \
+            --ignore "Element .nav. not allowed" 2>&1 | tee validation.log
+          if grep -q "Error" validation.log; then exit 1; fi
+
+      - name: Check for broken links
+        run: |
+          curl -sL https://github.com/lycheeverse/lychee/releases/download/v0.15.1/lychee-v0.15.1-x86_64-unknown-linux-gnu.tar.gz \
+            | tar -xz -C /usr/local/bin lychee
+          lychee --no-progress --exclude-all-private \
+            --exclude "^mailto:" \
+            --timeout 20 \
+            --retry-wait-time 5 \
+            --max-retries 3 \
+            '**/*.html' || true
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v4
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+
+      - id: deploy
+        name: Deploy to GitHub Pages
+        uses: actions/deploy-pages@v4
+
+      - name: Verify deployment
+        run: |
+          echo "Waiting 30 seconds for propagation..."
+          sleep 30
+          MAX_ATTEMPTS=10
+          ATTEMPT=0
+          until curl -sf https://omnimata.com | grep -q "OmniMata"; do
+            ATTEMPT=$((ATTEMPT + 1))
+            if [ $ATTEMPT -ge $MAX_ATTEMPTS ]; then
+              echo "ERROR: Site did not become available at https://omnimata.com"
+              exit 1
+            fi
+            echo "Attempt $ATTEMPT/$MAX_ATTEMPTS — waiting 30s..."
+            sleep 30
+          done
+          echo "✓ https://omnimata.com is live and serving correct content"
+
+      - name: Report deployment
+        if: always()
+        run: |
+          if [ "${{ job.status }}" = "success" ]; then
+            echo "✓ Deployment complete: https://omnimata.com"
+          else
+            echo "✗ Deployment failed — check the logs above"
+          fi
+

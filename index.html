@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="OmniMata — Autonomous infrastructure for the modern era.">
+  <title>OmniMata</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+</head>
+<body>
+  <header>
+    <nav>
+      <a href="/" class="logo" aria-label="OmniMata home">
+        <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <!-- Looping-O mark: open circle with arrowhead suggesting continuous motion -->
+          <path d="M16 4 A12 12 0 1 1 4.5 20" stroke="#4D9EFF" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+          <polyline points="1,17 4.5,20 8,17" stroke="#4D9EFF" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+        </svg>
+        <span>OmniMata</span>
+      </a>
+      <ul>
+        <li><a href="https://docs.omnimata.com">Docs</a></li>
+        <li><a href="https://github.com/OmniMata-labs">GitHub</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>Autonomous infrastructure<br>for the modern era.</h1>
+      <p class="lead">
+        OmniMata builds open-source platforms that put enterprise-grade AI
+        and infrastructure capabilities in the hands of individuals and
+        independent teams.
+      </p>
+      <div class="actions">
+        <a href="https://docs.omnimata.com/viceroy/" class="btn btn-primary">
+          Get started with Viceroy
+        </a>
+        <a href="https://github.com/OmniMata-labs" class="btn btn-secondary">
+          View on GitHub
+        </a>
+      </div>
+    </section>
+
+    <section class="products">
+      <h2>Products</h2>
+      <article class="product-card">
+        <div class="product-header">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <!-- Butterfly wing silhouette placeholder — replace with final mark -->
+            <path d="M12 8 C8 4, 2 5, 2 10 C2 14, 7 16, 12 12 C17 16, 22 14, 22 10 C22 5, 16 4, 12 8Z"
+                  fill="#E8811A"/>
+          </svg>
+          <h3>Viceroy</h3>
+        </div>
+        <p>
+          Self-hosted AI infrastructure platform. Run, route, and orchestrate
+          AI models and agents on your own hardware — from a single server to
+          a datacenter. Free for individuals.
+        </p>
+        <div class="product-links">
+          <a href="https://docs.omnimata.com/viceroy/">Documentation</a>
+          <a href="https://github.com/OmniMata-labs/viceroy">Source</a>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; <span id="year"></span> OmniMata. Source available under the
+      <a href="https://github.com/OmniMata-labs/viceroy/blob/main/LICENSE">
+        OmniMata Source License</a>.
+    </p>
+  </footer>
+
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>
+
